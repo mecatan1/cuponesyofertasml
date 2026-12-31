@@ -318,11 +318,10 @@ function bind(){
       const link=el.dataset.link,code=el.dataset.code,btn=el.querySelector('.copy-btn');
       if(btn){
         const ok=copySync(code);
-        if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(code).catch(()=>{});
         btn.textContent=ok?'✓ ¡Cupón copiado!':'Copia: '+code;if(ok)btn.classList.add('ok');
       }
       fetch('https://countapi.mileshilliard.com/api/v1/hit/eltiocupones_'+code.toLowerCase()).catch(()=>{});
-      if(link) setTimeout(()=>location.href=link,btn?450:0);
+      if(link) setTimeout(()=>location.href=link,btn?900:0);
     };
     el.onclick=open;
     el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
