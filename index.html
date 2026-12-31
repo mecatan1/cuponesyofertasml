@@ -15,6 +15,7 @@
 <meta property="og:description" content="Cupones de Mercado Libre de hoy, verificados. ¿Por qué pagar de más?">
 <meta property="og:image" content="https://eltiocupones.com/logo.jpg">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#071638">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -52,6 +53,7 @@ h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;margin:0 0 8px;display:f
 .amounts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 14px;max-width:640px}
 .amounts span{display:block;color:#5b6b8f;font-size:16px;line-height:1.3}
 .amounts b{display:block;font-size:28px;margin-top:3px}
+.clicks{display:block;color:#7a879f;font-size:14px;font-weight:700;margin:0 0 10px}
 .meta{color:#52617f;line-height:1.45;margin:8px 0}
 .vence{display:inline-block;background:#d90429;color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
 .vigencia{color:#52617f;font-weight:700}
@@ -215,16 +217,16 @@ nav a.nav-wa{color:#25d366!important}nav a.nav-tg{color:#2aabee!important}nav a.
 <script>
 const SHEET='1Wp6-vr91-WNG2E-4_qj-09D9VIiV_RMScVhEvAIi5VQ';
 const fallback=[
-{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $600, descuento tope de $ 75',codigo:'BOOMQUINCENA',link:'https://meli.la/1QRu6Gj',activo:'si',vence:''},
-{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $2,800, descuento tope de $ 350',codigo:'OFFQUINCENA',link:'https://meli.la/2jFGpQC',activo:'si',vence:''},
-{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:''},
-{tienda:'mercado libre',descuento:'$1,440 off relámpago ⚡',descripcion:'compra minima de $12,000, descuento tope de $ 1,440',codigo:'VIPCIERRE',link:'https://meli.la/15Nebbd',activo:'si',vence:'2026-12-30'},
-{tienda:'Productos seleccionados',descuento:'10% off',descripcion:'compra minima de $500, descuento tope de $ 60',codigo:'MCONECTDIC',link:'https://meli.la/1jA7N6D',activo:'si',vence:'2026-12-31'},
-{tienda:'TOYS & BABIES 🧸',descuento:'13% off',descripcion:'compra minima de $600, descuento tope de $ 180',codigo:'TOYSMELI',link:'https://meli.la/23cprLB',activo:'si',vence:'2026-12-30'},
-{tienda:'AUTOS',descuento:'10% off',descripcion:'compra minima de $1,199, descuento tope de $ 1,000',codigo:'ENERAUTO',link:'https://meli.la/2JaWuTB',activo:'si',vence:'2026-12-31'},
-{tienda:'MASCOTAS 🐾',descuento:'15% off',descripcion:'compra minima de $2,500, descuento tope de $ 500',codigo:'PETFOOD15',link:'https://meli.la/1cadVNC',activo:'si',vence:'2026-12-31'},
-{tienda:'JUGUETES JANSEK 🧸',descuento:'5% off',descripcion:'compra minima de $899, descuento tope de $ 100',codigo:'JUGUETESDICIEMBRE',link:'https://meli.la/2Qq3tU3',activo:'si',vence:'2026-12-31'},
-{tienda:'CROC BEAUTY 💇🏻',descuento:'10% off',descripcion:'compra minima de $4,999, descuento tope de $ 525',codigo:'CROCBEAUTY',link:'https://meli.la/1gh2jHk',activo:'si',vence:'2026-12-31'}];
+{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $600, descuento tope de $ 75',codigo:'BOOMQUINCENA',link:'https://meli.la/1QRu6Gj',activo:'si',vence:'2026-12-30 22:59'},
+{tienda:'mercado libre',descuento:'10% off',descripcion:'compra minima de $2,800, descuento tope de $ 350',codigo:'OFFQUINCENA',link:'https://meli.la/2jFGpQC',activo:'si',vence:'2026-12-30 22:59'},
+{tienda:'mercado libre',descuento:'$720 off',descripcion:'compra minima de $6,000, descuento tope de $ 720',codigo:'TOPQUINCENA',link:'https://meli.la/1Why839',activo:'si',vence:'2026-12-30 22:59'},
+{tienda:'mercado libre',descuento:'$1,440 off relámpago ⚡',descripcion:'compra minima de $12,000, descuento tope de $ 1,440',codigo:'VIPCIERRE',link:'https://meli.la/15Nebbd',activo:'si',vence:'2026-12-30 22:59'},
+{tienda:'Productos seleccionados',descuento:'10% off',descripcion:'compra minima de $500, descuento tope de $ 60',codigo:'MCONECTDIC',link:'https://meli.la/1jA7N6D',activo:'si',vence:'2026-12-31 22:59'},
+{tienda:'TOYS & BABIES 🧸',descuento:'13% off',descripcion:'compra minima de $600, descuento tope de $ 180',codigo:'TOYSMELI',link:'https://meli.la/23cprLB',activo:'si',vence:'2026-12-30 22:59'},
+{tienda:'AUTOS',descuento:'10% off',descripcion:'compra minima de $1,199, descuento tope de $ 1,000',codigo:'ENERAUTO',link:'https://meli.la/2JaWuTB',activo:'si',vence:'2026-12-31 22:59'},
+{tienda:'MASCOTAS 🐾',descuento:'15% off',descripcion:'compra minima de $2,500, descuento tope de $ 500',codigo:'PETFOOD15',link:'https://meli.la/1cadVNC',activo:'si',vence:'2026-12-31 22:59'},
+{tienda:'JUGUETES JANSEK 🧸',descuento:'5% off',descripcion:'compra minima de $899, descuento tope de $ 100',codigo:'JUGUETESDICIEMBRE',link:'https://meli.la/2Qq3tU3',activo:'si',vence:'2026-12-31 22:59'},
+{tienda:'CROC BEAUTY 💇🏻',descuento:'10% off',descripcion:'compra minima de $4,999, descuento tope de $ 525',codigo:'CROCBEAUTY',link:'https://meli.la/1gh2jHk',activo:'si',vence:'2026-12-31 22:59'}];
 const fallbackOffers=[
 {title:'Robot aspiradora trapeadora FIKA 5000Pa base autovaciado LiDAR',date:'2026-12-30',image:'oferta-robot.jpg',price:'$3,389',before:'$5,999',note:'Precio con cupón · hoy $3,589',link:'https://meli.la/12ZzBpN'},
 {title:'Monitor curvo 27" Vedd 180Hz 1ms Full HD altavoces',date:'2026-12-30',image:'oferta-monitor.jpg',price:'$2,281',before:'$3,988',note:'Precio con cupón · hoy $2,356.11',link:'https://meli.la/1UzieYc'},
@@ -253,7 +255,7 @@ navOffers.onclick=()=>show('offers');
 yesterdayLink.onclick=e=>{e.preventDefault();show('offers')};
 refreshBtn.onclick=async()=>{refreshBtn.textContent='↻ Actualizando…';refreshBtn.disabled=true;await Promise.allSettled([load(),loadOffers()]);refreshBtn.textContent='✓ Actualizado';setTimeout(()=>{refreshBtn.textContent='↻ Actualizar';refreshBtn.disabled=false},1800)};
 shareBtn.onclick=async()=>{
-  const data={title:'El Tío Cupones en vivo',text:'Cupones de Mercado Libre de hoy en El Tío Cupones',url:location.href};
+  const data={title:'El Tío Cupones · Los mejores cupones de Mercado Libre',text:'Cupones de Mercado Libre de hoy en El Tío Cupones',url:location.href};
   try{
     if(navigator.share) await navigator.share(data);
     else{await navigator.clipboard.writeText(location.href);shareBtn.textContent='✓ Enlace copiado';setTimeout(()=>shareBtn.textContent='↗ Compartir',2200)}
@@ -261,7 +263,8 @@ shareBtn.onclick=async()=>{
 };
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function masked(code){return esc(String(code||'').slice(0,4))+'***'}
-function soldOut(r){return /\bagotado\b/i.test(r.descuento||'')}
+function expired(r){const m=String(r.vence||'').match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3],+(m[4]||23),+(m[5]||59));return Date.now()>d.getTime()}
+function soldOut(r){return /\bagotado\b/i.test(r.descuento||'')||expired(r)}
 function almostOut(r){return /por agotarse/i.test((r.descuento||'')+' '+(r.descripcion||''))}
 function amounts(r){
   const found=String(r.descripcion||'').match(/\$ ?[\d,]+(?:\.\d+)?/g)||[];
@@ -299,20 +302,24 @@ function card(r,cat){
       </div>
       <span class="clicks" data-code="${esc(r.codigo)}">↗ 0 clics</span>
       ${sold
-        ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Revisamos cada 5 minutos por si se reactiva.</div>'
+        ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Revisamos cada minuto por si se reactiva.</div>'
         :`${almost?'<span class="vence">⏰ Por agotarse</span> ':''}${expiry==='VENCE HOY'?'<span class="vence">VENCE HOY</span>':`<span class="vigencia">${esc(expiry)}</span>`}
           <button class="copy-btn" type="button">👁 Ver y copiar cupón</button>`}
     </div>
   </article>`;
 }
+const clickCache={};
+function copySync(text){try{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0;font-size:16px';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);const ok=document.execCommand('copy');t.remove();return ok}catch(_){return false}}
 function bind(){
-  document.querySelectorAll('.clicks').forEach(async el=>{try{const d=await (await fetch('https://countapi.mileshilliard.com/api/v1/get/eltiocupones_'+el.dataset.code.toLowerCase())).json();const n=parseInt(d.value,10);if(!isNaN(n))el.textContent='↗ '+n+' clics'}catch(_){}});
+  document.querySelectorAll('.clicks').forEach(async el=>{const k=el.dataset.code.toLowerCase();if(clickCache[k]!=null){el.textContent='↗ '+clickCache[k]+' clics';return}try{const d=await (await fetch('https://countapi.mileshilliard.com/api/v1/get/eltiocupones_'+k)).json();const n=parseInt(d.value,10);if(!isNaN(n)){clickCache[k]=n;el.textContent='↗ '+n+' clics'}}catch(_){}});
   document.querySelectorAll('.card').forEach(el=>{
-    const open=async()=>{
+    const open=()=>{
+      if(el.dataset.opening)return;el.dataset.opening='1';
       const link=el.dataset.link,code=el.dataset.code,btn=el.querySelector('.copy-btn');
       if(btn){
-        try{await navigator.clipboard.writeText(code);btn.textContent='✓ ¡Cupón copiado!';btn.classList.add('ok')}
-        catch(_){btn.textContent='Copia: '+code}
+        const ok=copySync(code);
+        if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(code).catch(()=>{});
+        btn.textContent=ok?'✓ ¡Cupón copiado!':'Copia: '+code;if(ok)btn.classList.add('ok');
       }
       fetch('https://countapi.mileshilliard.com/api/v1/hit/eltiocupones_'+code.toLowerCase()).catch(()=>{});
       if(link) setTimeout(()=>location.href=link,btn?450:0);
@@ -348,7 +355,7 @@ function imageUrl(v){
 }
 function money(v){v=String(v||'').trim();if(!v)return '';return /^\$/.test(v)?v:'$'+v.replace(/^\$\s*/,'')}
 function renderOffers(list){list=[...list].sort((a,b)=>String(b.fecha||b.date||"").localeCompare(String(a.fecha||a.date||"")));
-  list=(list||[]).filter(o=>o&&o.title&&o.link);
+  list=(list||[]).filter(o=>o&&o.title&&o.link).map(o=>({...o,link:String(o.link).trim(),title:String(o.title).trim()}));
   const badge=document.getElementById('offersBadge');if(badge){badge.textContent=list.length;badge.style.display=list.length?'grid':'none'}
   const yt=document.getElementById('yesterdayTitle'),ys=document.getElementById('yesterdaySub');
   if(!list.length){
@@ -384,7 +391,8 @@ async function loadOffers(){
 function render(rows){
   const seen=new Set();
   const active=rows.filter(r=>{
-    if(String(r.activo).toLowerCase()!=='si'||!r.codigo||!r.link) return false;
+    r.codigo=String(r.codigo||'').trim();r.link=String(r.link||'').trim();
+    if(String(r.activo||'').trim().toLowerCase()!=='si'||!r.codigo||!/^https:\/\//i.test(r.link)) return false;
     const key=r.codigo+'|'+r.link;
     if(seen.has(key)) return false;
     seen.add(key);
@@ -399,16 +407,16 @@ function render(rows){
   const totalHoy=dailyActive.length+flashActive.length;
   dailyCount.textContent=totalHoy
     ?`${totalHoy} ${totalHoy===1?'cupón vigente':'cupones vigentes'} ahora mismo. Se agotan sin aviso, úsalos antes de que vuelen.`
-    :'Revisamos cada 5 minutos y avisamos en cuanto salgan.';
+    :'Revisamos cada minuto y avisamos en cuanto salgan.';
   dailyEl.innerHTML=daily.length
     ?daily.map(r=>card(r,false)).join('')
-    :'<div class="box"><b>Ningún cupón del día por ahora.</b> Revisamos cada 5 minutos. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
+    :'<div class="box"><b>Ningún cupón del día por ahora.</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
 
   if(flashActive.length||dailyActive.length){
     flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+
       `<div class="box flash-box">⚡ <b>Te recomendamos usar los cupones lo antes posible porque se agotan en cualquier momento.</b> Si sale un cupón relámpago o se reactiva uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>`;
   }else{
-    flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+'<div class="box">⚡ <b>'+(flash.length?'Estos cupones del día ya se agotaron, hay más para compras especiales más abajo 👇🏻':'Ningún cupón relámpago por ahora.')+'</b> Revisamos cada 5 minutos. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
+    flashEl.innerHTML=(flash.length?flash.map(r=>card(r,false)).join(''):'')+'<div class="box">⚡ <b>'+(flash.length?'Estos cupones del día ya se agotaron, hay más para compras especiales más abajo 👇🏻':'Ningún cupón relámpago por ahora.')+'</b> Revisamos cada minuto. Si sale uno, aparece aquí y avisamos en <a class="wa-link" href="https://whatsapp.com/channel/0029Vb8FWcm89innN6OTmN16">WhatsApp</a> y <a class="tg-link" href="https://t.me/eltiocupones">Telegram</a>.</div>';
   }
 
   catsEl.innerHTML=cats.length
@@ -423,7 +431,7 @@ async function load(){
   try{
     const txt=await (await fetch(PUB+'0&t='+Date.now())).text();
     const rows=parseCsv(txt).slice(1).map(c=>({tienda:c[0],descuento:c[1],descripcion:c[2],codigo:c[3],link:c[4],activo:c[5],vence:c[6],color:c[7]})).filter(r=>r.codigo&&String(r.codigo).toLowerCase()!=='codigo');
-    if(!rows.some(r=>String(r.activo).toLowerCase()==='si'&&r.link)) throw new Error('Sin cupones activos en hoja');
+    if(!rows.some(r=>String(r.activo||'').trim().toLowerCase()==='si'&&String(r.link||'').trim())) throw new Error('Sin cupones activos en hoja');
     render(rows);
   }catch(e){render(fallback)}
 }
