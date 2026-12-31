@@ -372,7 +372,7 @@ function renderOffers(list){list=[...list].sort((a,b)=>String(b.fecha||b.date||"
 }
 async function loadOffers(){
   try{
-    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=Ofertas`;
+    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&headers=0&sheet=Ofertas`;
     const txt=await (await fetch(url)).text();
     const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
     const list=json.table.rows.map(r=>{
@@ -423,7 +423,7 @@ function render(rows){
 }
 async function load(){
   try{
-    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=Hoja%201`;
+    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&headers=0&sheet=Hoja%201`;
     const txt=await (await fetch(url)).text();
     const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
     const rows=json.table.rows.map(r=>{
