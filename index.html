@@ -297,6 +297,7 @@ function card(r,cat){
         <div><span>Compra mínima</span><b>${esc(amt.min)}</b></div>
         <div><span>Descuento máximo</span><b>${esc(amt.cap)}</b></div>
       </div>
+      <span class="clicks" data-code="${esc(r.codigo)}">↗ 0 clics</span>
       ${sold
         ?'<span class="vence">AGOTADO</span><div class="meta"><b>Este cupón se agotó.</b> Te avisamos mañana. Revisamos cada 5 minutos por si se reactiva.</div>'
         :`${almost?'<span class="vence">⏰ Por agotarse</span> ':''}${expiry==='VENCE HOY'?'<span class="vence">VENCE HOY</span>':`<span class="vigencia">${esc(expiry)}</span>`}
@@ -305,6 +306,7 @@ function card(r,cat){
   </article>`;
 }
 function bind(){
+  document.querySelectorAll('.clicks').forEach(async el=>{try{const d=await (await fetch('https://countapi.mileshilliard.com/api/v1/get/eltiocupones_'+el.dataset.code.toLowerCase())).json();const n=parseInt(d.value,10);if(!isNaN(n))el.textContent='↗ '+n+' clics'}catch(_){}});
   document.querySelectorAll('.card').forEach(el=>{
     const open=async()=>{
       const link=el.dataset.link,code=el.dataset.code,btn=el.querySelector('.copy-btn');
@@ -312,6 +314,7 @@ function bind(){
         try{await navigator.clipboard.writeText(code);btn.textContent='✓ ¡Cupón copiado!';btn.classList.add('ok')}
         catch(_){btn.textContent='Copia: '+code}
       }
+      fetch('https://countapi.mileshilliard.com/api/v1/hit/eltiocupones_'+code.toLowerCase()).catch(()=>{});
       if(link) setTimeout(()=>location.href=link,btn?450:0);
     };
     el.onclick=open;
@@ -395,8 +398,9 @@ function render(rows){
   const dailyActive=daily.filter(r=>!soldOut(r));
   const flashActive=flash.filter(r=>!soldOut(r));
 
-  dailyCount.textContent=dailyActive.length
-    ?`${dailyActive.length} ${dailyActive.length===1?'cupón vigente':'cupones vigentes'} ahora mismo. Se agotan sin aviso, úsalos antes de que vuelen.`
+  const totalHoy=dailyActive.length+flashActive.length;
+  dailyCount.textContent=totalHoy
+    ?`${totalHoy} ${totalHoy===1?'cupón vigente':'cupones vigentes'} ahora mismo. Se agotan sin aviso, úsalos antes de que vuelen.`
     :'Revisamos cada 5 minutos y avisamos en cuanto salgan.';
   dailyEl.innerHTML=daily.length
     ?daily.map(r=>card(r,false)).join('')
