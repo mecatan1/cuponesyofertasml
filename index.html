@@ -370,15 +370,13 @@ function renderOffers(list){list=[...list].sort((a,b)=>String(b.fecha||b.date||"
     return `<a class="offer-card" href="${esc(o.link)}">${img?`<img src="${esc(img)}" alt="${esc(o.title)}" width="150" height="190" loading="lazy" decoding="async" onerror="this.style.display='none'">`:''}<div class="offer-body"><span class="offer-label">${esc(label)}</span><h3>${esc(o.title)}</h3><div><span class="price">${esc(money(o.price))}</span>${o.before?`<span class="before">${esc(money(o.before))}</span>`:''}</div>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<div class="note">El precio puede haber cambiado.</div><span class="offer-btn">Ver oferta en Mercado Libre</span></div></a>`;
   }).join('');
 }
+
+function parseCsv(text){const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c=='"'){if(text[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!='\r')cur+=c}if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+const PUB='https://docs.google.com/spreadsheets/d/e/2PACX-1vQ78FaPhtRhWjNC8uHzkLziSqURlcezoNRJIRfV9yQRLAyCe6U14OGo5qDQl0pm6fCAPyAFX0a3ywY1/pub?single=true&output=csv&gid=';
 async function loadOffers(){
   try{
-    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&headers=0&sheet=Ofertas`;
-    const txt=await (await fetch(url)).text();
-    const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
-    const list=json.table.rows.map(r=>{
-      const c=(r.c||[]).map(x=>x?(x.f||x.v||''):'');
-      return{activo:c[0],date:c[1],title:c[2],price:c[3],before:c[4],image:c[5],link:c[6],note:c[7]};
-    }).filter(o=>String(o.activo).trim().toLowerCase()==='si'&&o.title&&/^https?:\/\//i.test(String(o.link).trim()));
+    const txt=await (await fetch(PUB+'527305852&t='+Date.now())).text();
+    const list=parseCsv(txt).slice(1).map(c=>({activo:c[0],date:c[1],title:c[2],price:c[3],before:c[4],image:c[5],link:c[6],note:c[7]})).filter(o=>String(o.activo).trim().toLowerCase()==='si'&&o.title&&/^https?:\/\//i.test(String(o.link).trim()));
     if(!list.length) throw new Error('Sin ofertas activas');
     renderOffers(list);
   }catch(e){renderOffers(fallbackOffers)}
@@ -423,13 +421,8 @@ function render(rows){
 }
 async function load(){
   try{
-    const url=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&headers=0&sheet=Hoja%201`;
-    const txt=await (await fetch(url)).text();
-    const json=JSON.parse(txt.substring(txt.indexOf('{'),txt.lastIndexOf('}')+1));
-    const rows=json.table.rows.map(r=>{
-      const c=(r.c||[]).map(x=>x?(x.f||x.v||''):'');
-      return{tienda:c[0],descuento:c[1],descripcion:c[2],codigo:c[3],link:c[4],activo:c[5],vence:c[6],color:c[7]};
-    }).filter(r=>r.codigo&&String(r.codigo).toLowerCase()!=='codigo');
+    const txt=await (await fetch(PUB+'0&t='+Date.now())).text();
+    const rows=parseCsv(txt).slice(1).map(c=>({tienda:c[0],descuento:c[1],descripcion:c[2],codigo:c[3],link:c[4],activo:c[5],vence:c[6],color:c[7]})).filter(r=>r.codigo&&String(r.codigo).toLowerCase()!=='codigo');
     if(!rows.some(r=>String(r.activo).toLowerCase()==='si'&&r.link)) throw new Error('Sin cupones activos en hoja');
     render(rows);
   }catch(e){render(fallback)}
